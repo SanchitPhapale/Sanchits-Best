@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanchit's Best - Your Personal Premium Music Collection</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Password Screen -->
+    <div id="password-screen" class="password-screen">
+        <div class="animated-bg"></div>
+        <div class="password-container">
+            <div class="glass-card">
+                <div class="logo-container">
+                    <div class="music-logo">
+                        <div class="vinyl">
+                            <div class="vinyl-center"></div>
+                            <div class="vinyl-grooves"></div>
+                        </div>
+                    </div>
+                    <h1 class="site-name">Sanchit's Best</h1>
+                    <p class="tagline">Your Personal Premium Music Collection</p>
+                </div>
+                <div class="password-form">
+                    <div class="input-wrapper">
+                        <input type="password" id="password-input" placeholder="Enter password to unlock" autocomplete="off">
+                        <button type="button" id="toggle-password" class="toggle-btn" aria-label="Toggle password visibility">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="eye-off-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="button" id="unlock-btn" class="unlock-btn">
+                        <span>Unlock</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                        </svg>
+                    </button>
+                    <p id="error-message" class="error-message">Incorrect password. Please try again.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="main-app hidden">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-left">
+                <div class="nav-logo">
+                    <div class="nav-vinyl">
+                        <div class="nav-vinyl-center"></div>
+                    </div>
+                </div>
+                <div class="nav-brand">
+                    <h1 class="nav-site-name">Sanchit's Best</h1>
+                    <p class="nav-tagline">Your Personal Premium Music Collection</p>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search songs...">
+                </div>
+                <p class="song-count" id="song-count">0 Songs • 0h 0m</p>
+            </div>
+            <div class="navbar-right">
+
+                <div class="connection-status" id="connection-status">
+                    <div class="connection-dot"></div>
+                    <span class="connection-text">Online</span>
+                </div>
+
+                <div class="sort-dropdown">
+                    <button id="sort-btn" class="sort-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="4" y1="6" x2="20" y2="6"></line>
+                            <line x1="4" y1="12" x2="16" y2="12"></line>
+                            <line x1="4" y1="18" x2="12" y2="18"></line>
+                        </svg>
+                        <span>Sort Playlist</span>
+                        <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu" id="sort-menu">
+                        <button data-sort="az">A → Z</button>
+                        <button data-sort="za">Z → A</button>
+                        <button data-sort="duration">Duration</button>
+                        <button data-sort="recently-added">Recently Added</button>
+                        <button data-sort="recently-played">Recently Played</button>
+                    </div>
+                </div>
+               <div class="navbar-actions">
+
+    <!-- Share Button -->
+    <button id="share-btn" class="share-btn" aria-label="Share Sanchit's Best" title="Share Sanchit's Best">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+    </button>
+
+    <!-- Theme Button -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+
+        <svg class="moon-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+
+</div>
+            </div>
+
+
+
+
+        </nav>
+
+        <!-- Playlist -->
+        <main class="main-content">
+            <div class="playlist-container" id="playlist">
+                <!-- Songs will be dynamically added here -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                        </svg>
+                    </div>
+                    <h2>No Songs Yet</h2>
+                    <p>Add songs to your collection by updating the songs array in script.js</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mini Player -->
+        <div class="mini-player" id="mini-player">
+            <div class="mini-player-content">
+                <div class="mini-player-left">
+                    <div class="mini-cd" id="mini-cd">
+                        <div class="mini-cd-inner"></div>
+                    </div>
+                   <div class="mini-song-info">
+
+    <span class="mini-song-name" id="mini-song-name">
+        No song playing
+    </span>
+
+    <div class="mini-time">
+
+        <span id="mini-current-time">0:00</span>
+
+        /
+
+        <span id="mini-duration">0:00</span>
+
+    </div>
+
+</div>
+                <div class="mini-player-center">
+                    <div class="waveform-container">
+                        <canvas id="waveform-canvas"></canvas>
+                        <div class="progress-bar" id="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+               <div class="mini-player-right">
+
+    <button class="mini-play-btn" id="mini-play-btn" aria-label="Play/Pause">
+
+        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+
+        <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+
+    </button>
+
+</div>
+        
+
+            </div>
+    
+
+        </div>
+
+       
+    </div>
+<footer class="copyright-footer">
+    © 2026 Sanchit's Best • All Rights Reserved
+</footer>
+    <!-- Download Popup -->
+    <div class="popup-overlay hidden" id="download-popup">
+        <div class="popup glass-card">
+            <div class="popup-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+            </div>
+            <h2 class="popup-title" id="popup-song-name">Song Name</h2>
+            <p class="popup-subtitle">Download this song to your device?</p>
+            <div class="popup-buttons">
+                <button class="popup-cancel" id="popup-cancel">Cancel</button>
+                <button class="popup-download" id="popup-download">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Download</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+<!-- Share Popup -->
+<div class="share-overlay hidden" id="share-popup">
+    <div class="share-card">
+
+        <button class="share-close" id="share-close" aria-label="Close">
+            ×
+        </button>
+
+        <div class="share-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+        </div>
+
+        <h2>Share Sanchit's Best</h2>
+
+        <p class="share-description">
+            Share my personal music collection with your friends.
+        </p>
+
+        <div class="share-url-box">
+            <span id="share-url">
+                https://sanchitsbest.netlify.app/
+            </span>
+        </div>
+
+        <div class="share-buttons">
+
+            <button id="copy-share-link" class="copy-share-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy Link</span>
+            </button>
+
+            <button id="native-share-btn" class="native-share-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span>Share</span>
+            </button>
+
+        </div>
+
+        <p class="copy-success" id="copy-success">
+            ✓ Link copied successfully
+        </p>
+
+    </div>
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
